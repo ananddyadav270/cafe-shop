@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d1f14 0%, #1f3e2c 50%, #2a1a0e 100%);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background circles */
+.admin-login-bg { position: absolute; inset: 0; pointer-events: none; }
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: floatCircle 8s ease-in-out infinite;
+}
+.c1 { width: 400px; height: 400px; background: #a75929; top: -100px; right: -100px; animation-delay: 0s; }
+.c2 { width: 300px; height: 300px; background: #1f3e2c; bottom: -80px; left: -80px; animation-delay: 3s; }
+.c3 { width: 250px; height: 250px; background: #c78a5e; top: 50%; left: 50%; animation-delay: 1.5s; }
+
+@keyframes floatCircle {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -20px) scale(1.05); }
+}
+
+/* Card */
+.admin-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 3rem 2.5rem;
+  border-radius: 32px;
+  text-align: center;
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 10;
+}
+
+.admin-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #a75929, #c46a35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 10px 30px rgba(167,89,41,0.4);
+}
+
+.admin-login-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 0.3rem;
+  background: linear-gradient(135deg, #f5e6d3 0%, #c78a5e 50%, #a75929 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.admin-subtitle {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Form */
+.admin-form { display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
+
+.admin-form-group { display: flex; flex-direction: column; gap: 6px; }
+.admin-form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-form-group label i { color: #a75929; }
+
+.admin-form-group input {
+  padding: 0.9rem 1.1rem;
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  color: white;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.admin-form-group input::placeholder { color: rgba(255,255,255,0.3); }
+.admin-form-group input:focus {
+  border-color: #a75929;
+  box-shadow: 0 0 0 3px rgba(167,89,41,0.2);
+}
+
+.password-input-wrap { position: relative; }
+.password-input-wrap input { width: 100%; padding-right: 3rem; }
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.toggle-pass:hover { color: rgba(255,255,255,0.8); }
+
+.admin-error {
+  color: #ff8a80;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,100,80,0.1);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,100,80,0.2);
+}
+
+.admin-login-btn {
+  padding: 1rem;
+  background: linear-gradient(135deg, #a75929, #c46a35);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 8px 24px rgba(167,89,41,0.4);
+  transition: box-shadow 0.2s;
+  margin-top: 0.5rem;
+}
+.admin-login-btn:hover { box-shadow: 0 12px 32px rgba(167,89,41,0.55); }
+.admin-login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.back-home-link {
+  margin-top: 1.5rem;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.2s;
+}
+.back-home-link:hover { color: rgba(255,255,255,0.8); }
